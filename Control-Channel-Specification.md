@@ -1,6 +1,6 @@
 # Control Channel Specification
 
-The control channel of the swtpm allows out-of-band control of certain life-cycle operations of the TPM 1.2 and TPM 2 in the swtpm programs while the swtpm data channel accepts the TPM 1.2 and TPM 2 command as specified by the Trusted Computing Group. This specification describes the control channel operations (command) and the commands' data structures.
+The control channel of the swtpm allows out-of-band control of certain life-cycle operations of the TPM 1.2 and TPM 2 in the swtpm programs. The swtpm data channel on the other hand accepts the plain TPM 1.2 and TPM 2 commands as specified by the Trusted Computing Group and enables TrouserS and other tools to directly talk to the swtpm. This specification focuses on the control channel operations (commansd) and the commands' data structures.
 
 The swtpm control channel supports the following types of operations:
 
@@ -9,16 +9,14 @@ The swtpm control channel supports the following types of operations:
 * Shutdown of swtpm process
 * Stopping the TPM
 * Getting the TPM Establishment bit
+* Resetting the TPM Establishment bit
 * Getting and setting of the TPM state blobs (permanent, volatile, and save state)
 * Setting the locality
-* Resetting the TPM Establishment bit
 * Cancellation of an ongoing TPM command
 * Getting configuration flags
 * Hash operations on PCR 17
 
-Control channel operations are sent over a binary protocol using different types of transport. In case of an ioctl the command code is encoded in the ioctl code. In case a command is sent over a local (Unix) or TCP socket, the command code is found in the first 4 bytes of the packet.
-
-Command codes used by an ioctl are prefixed with ```PTM_``` and those used in packets sent over sockets are prefixed by ```CMD_```.
+Control channel operations are sent over a binary protocol using different types of interfaces as implemented by the swtpm programs. In case of a character device control commands are sent using ioctl and the command code is encoded in the ioctl code. In case a command is sent over a local (Unix) or TCP socket, the command code is found in the first 4 bytes of the packet. Command codes used by an ioctl are prefixed with ```PTM_``` and those used in packets sent over sockets are prefixed by ```CMD_```.
 
 The following describes each of the control channel operations and their request and response packets.
 

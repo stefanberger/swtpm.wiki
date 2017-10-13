@@ -13,7 +13,9 @@ Welcome to the swtpm wiki!
     make -j4 check
     sudo make install
 
-### Build a 32 bit version on x86_85
+### Build a 32 bit version on x86_64 (for testing)
+
+This requires that libtpms has also been compiled for 32bit.
 
     ./bootstrap.sh
     CFLAGS="-m32" ./configure --with-openssl --prefix=/usr --libdir=/lib

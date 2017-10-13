@@ -10,6 +10,9 @@ Welcome to the swtpm wiki!
     ./bootstrap.sh
     ./configure --with-openssl --prefix=/usr
     make -j4
+    # Depending on how many CPUs have, choose the -j parameter carfully in the next command
+    # The tests work on Raspberry PI2 for example but only if run with '-j1', otherwise
+    # timeouts may occur.
     make -j4 check
     sudo make install
 

@@ -10,7 +10,16 @@ Welcome to the swtpm wiki!
     ./bootstrap.sh
     ./configure --with-openssl --prefix=/usr
     make -j4
-    make check
+    make -j4 check
+    sudo make install
+
+### Build a 32 bit version on x86_85
+
+    ./bootstrap.sh
+    CFLAGS="-m32" ./configure --with-openssl --prefix=/usr --libdir=/lib
+    make clean
+    make -j4
+    make -j4 check
     sudo make install
 
 # Compile and install on Cygwin
@@ -18,7 +27,7 @@ Welcome to the swtpm wiki!
     ./bootstrap.sh
     ./configure --with-openssl --prefix=/usr
     make -j4
-    make check
+    make -j4 check
     make install
 
 # Compile and install on OpenBSD

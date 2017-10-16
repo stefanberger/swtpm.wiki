@@ -41,5 +41,7 @@ This requires that libtpms has also been compiled for 32bit.
     ./bootstrap
     CFLAGS="-O2" ./configure --with-openssl --prefix=/usr --without-cuse --with-tss-user=root --with-tss-group=wheel
     gmake -j 4
+    # the following solves lazy linking problem...
+    sudo gmake install
     gmake check
     sudo gmake install

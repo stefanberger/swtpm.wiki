@@ -7,6 +7,7 @@ Welcome to the swtpm wiki!
 
 # Compile and install on Linux
 
+    sudo dnf builddep dist/swtpm.spec
     ./bootstrap.sh
     ./configure --with-openssl --prefix=/usr
     make -j4

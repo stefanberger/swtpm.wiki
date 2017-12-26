@@ -2,7 +2,7 @@
 
 | Channel | Request | Response | Comment
 |---------|----------------------------------|---------------------------------|-------------------------------------
-| Control | 00 00 00 10                      | 00 00 00 00                     |  CMD_SET_DADATFD
+| Control | 00 00 00 10                      | 00 00 00 00                     | CMD_SET_DATAFD
 | Data    | 80 01 00 00 00 0A 00 00 01 81    | 00 C4 00 00 00 0A 00 00 00 09   | QEMU probing for TPM 1.2 / TPM 2
 | Data    | 00 C1 00 00 00 0A 00 00 00 F1    | 00 C4 00 00 00 0A 00 00 00 09   | QEMU probing for TPM 1.2
 | Control | 00 00 00 01                      | 00 00 00 00 00 00 3F FF         | CMD_GET_CAPABILITY
@@ -38,7 +38,7 @@
 
 | Channel | Request | Response | Comment
 |---------|----------------------------------|---------------------------------|-------------------------------------
-| Control | 00 00 00 10                      | 00 00 00 00                     | CMD_SET_DADATFD
+| Control | 00 00 00 10                      | 00 00 00 00                     | CMD_SET_DATAFD
 | Data    | 80 01 00 00 00 0A 00 00 01 81    | 80 01 00 00 00 0A 00 00 01 01   | QEMU probing for TPM 1.2 / TPM 2
 | Control | 00 00 00 01                      | 00 00 00 00 00 00 3F FF         | CMD_GET_CAPABILITY
 | Control | 00 00 00 0E                      | 00 00 00 00                     | CMD_STOP

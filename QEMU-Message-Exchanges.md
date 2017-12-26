@@ -7,7 +7,7 @@
 | Data    | 00 C1 00 00 00 0A 00 00 00 F1    | 00 C4 00 00 00 0A 00 00 00 09   | QEMU probing for TPM 1.2
 | Control | 00 00 00 01                      | 00 00 00 00 00 00 3F FF         | CMD_GET_CAPABILITY
 | Control | 00 00 00 0E                      | 00 00 00 00                     | CMD_STOP
-| Control | 00 00 00 11 00 00 00 00          | 00 00 00 00 00 00 10 00 00 00 00 00 00 00 00 00 | CMD_SET_BUFFERSIZE
+| Control | 00 00 00 11 00 00 00 00          | 00 00 00 00 00 00 10 00 00 00 0C 00 00 00 10 00 | CMD_SET_BUFFERSIZE
 | Control | 00 00 00 0E                      | 00 00 00 00                     | CMD_STOP
 | Control | 00 00 00 11 00 00 10 00          | 00 00 00 00 00 00 10 00 00 00 0C 00 00 00 10 00 | CMD_SET_BUFFERSIZE
 | Control | 00 00 00 02 00 00 01 00          | 00 00 00 00                     | CMD_INIT

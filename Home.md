@@ -2,7 +2,9 @@ Welcome to the swtpm wiki!
 
 ## Goal
 
-The goal of the swtpm project is to provide a TPM emulator that can be integrated into virtualized environments, such as virtual machines and containers.
+The goal of the swtpm project is to provide a TPM emulator (TPM 1.2 & TPM 2) that can be integrated into virtualized environments, such as virtual machines and containers. So far it has been integrated into [QEMU](https://www.qemu.org/) and as a prototype into [RunC](https://github.com/opencontainers/runc) ([PR](https://github.com/opencontainers/runc/pull/1591)).
+
+Swtpm builds on top of [libtpms](https://github.com/stefanberger/libtpms/wiki) that provides the TPM 1.2 and TPM 2 emulation.
 
 ## To-do list
 

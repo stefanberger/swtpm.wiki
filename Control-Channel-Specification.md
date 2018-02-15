@@ -15,6 +15,7 @@ The swtpm control channel supports the following types of operations:
 * Cancellation of an ongoing TPM command
 * Getting configuration flags
 * Hash operations on PCR 17
+* TPM buffer size negotiation
 
 Control channel operations are sent over a binary protocol using different types of interfaces as implemented by the swtpm programs. In case of a character device control commands are sent using ioctl and the command code is encoded in the ioctl code. In case a command is sent over a local (Unix) or TCP socket, the command code is found in the first 4 bytes of the packet. Command codes used by an ioctl are prefixed with ```PTM_``` and those used in packets sent over sockets are prefixed by ```CMD_```.
 

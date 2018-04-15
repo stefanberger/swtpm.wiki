@@ -1,0 +1,73 @@
+# Simulating TPM Manufacturing using swtpm_setup
+
+`swtpm_setup` can be used to simulate the manufacturing of a TPM and create certificates for a TPM 1.2 and TPM 2. The implementation for `swtpm_setup` follows TCG specifications in regards to the contents of the certificates and the NVRAM locations. The created certificates are signed by a local Certificate Authority (CA) that is automatically created if found missing. By default the `swtpm-localca` tool is used for creating those certificates locally.
+
+## TPM 1.2 certificates
+
+Use the following command line to create a TPM 1.2 certificate before starting swtpm.
+
+```
+> sudo mkdir /tmp/mytpm1
+> sudo chown tss:root /tmp/mytpm1
+> sudo swtpm_setup --tpmstate /tmp/mytpm1 --create-ek-cert --create-platform-cert
+```
+
+The EK certificate can be found at NVRAM location 0x1000f000 and the Platform certificate at 0x1000f002 [1]. Both certificates are in DER format [2] with a 7-byte header [sections 7.4.4 and 7.4.5 in [3]]. Use the following commands from the tpm-tools package to read and display the contents of the certificate:
+
+```
+> tpm_nvread -i 0x1000f000 -f ek.cert
+> tpm_nvread -i 0x1000f002 -f plat.cert
+```
+
+To display the certificates use the following command lines. Here we skip the 7 byte header.
+
+```
+> dd if=ek.cert skip=7 bs=1 | openssl x509 -inform der
+> dd if=plat.cert skip=7 bs=1 | openssl x509 -inform der
+```
+
+[1] <br/>
+[2] TCG Credential Profiles For TPM Family 1.2; Level 2; Specification Version 1.2, Revision 8; 3 July 2013 <br/>
+[3] TCG PC Specific Implementation Specification for Conventions BIOS; section 7.4.4 and 7.4.5. <br/>
+
+## TPM 2 certificates
+
+Use the following command line to create a TPM 2 certificate before starting swtpm with the --tpm2 option.
+
+```
+> sudo mkdir /tmp/mytpm2
+> sudo chown tss:root /tmp/mytpm2
+> sudo swtpm_setup --tpmstate /tmp/mytpm2 --create-ek-cert --create-platform-cert --allow-signing --tpm2
+```
+
+The RSA EK certificate can be found at NVRAM location 0x01c00002 [1] and the Platform certificate at 0x01c08000. Both certificates are in DER format [2, 3]. Since the `--allow-signing` parameter was used, the EK Template was written into 0x01c0004.
+
+Use the following commands from the tpm2-tools package to read and display the contents of the certificate:
+
+Note: The tpm2-tools version I am currently using does not allow to write the data into files.
+
+```
+> tpm2_nvlist
+> tpm2_nvread --index 0x1c00002 -a 0x40000001 -s 928 -o 0
+> tpm2_nvread --index 0x1c08000 -a 0x40000001 -s 928 -o 0
+```
+
+Alternatively, use the tss2 package, which allows us to write the data into files:
+
+```
+> export TPM_INTERFACE_TYPE=dev TPM_DEVICE=/dev/tpmrm0
+> tssnvreadpublic -ha 0x01c00002
+> tssnvread -hia o -ha 0x01c00002 -sz 928 -of ek.cert
+> tssnvreadpublic -ha 0x01c08000
+> tssnvread -hia o -ha 0x01c08000 -sz 969 -k plat.cert
+
+```
+To display the certificates use the following command lines.
+
+```
+> openssl x509 -inform der -in plat.cert
+> openssl x509 -inform der -in ek.cert
+```
+[1] TCG TPM v2.0 Provisioning Guidance; Version 1.0, Revision 1.0; March 25, 2017 <br/>
+[2] TCG EK Credential Profile For TPM Family 2.0; Level 0; Specification Version 2.0, Revision 14; 4 November 2014 <br/>
+[3] TCG Platform Attribute Credential Profile; Specification Version 1.0, Revision 16; 16 January 2018 <br/>

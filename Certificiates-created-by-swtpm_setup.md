@@ -47,6 +47,7 @@ Use the following commands from the tpm2-tools package to read and display the c
 Note: The tpm2-tools version I am currently using does not allow to write the data into files.
 
 ```
+# first get the indices and sizes of the certificates
 > tpm2_nvlist
 > tpm2_nvread --index 0x1c00002 -a 0x40000001 -s 928 -o 0
 > tpm2_nvread --index 0x1c08000 -a 0x40000001 -s 928 -o 0
@@ -56,8 +57,10 @@ Alternatively, use the tss2 package, which allows us to write the data into file
 
 ```
 > export TPM_INTERFACE_TYPE=dev TPM_DEVICE=/dev/tpmrm0
+# get the size of the EK cert; here it is is 928 bytes -- it may vary
 > tssnvreadpublic -ha 0x01c00002
 > tssnvread -hia o -ha 0x01c00002 -sz 928 -of ek.cert
+# get the size of the platform cert; here it is 969 bytes -- it may vary
 > tssnvreadpublic -ha 0x01c08000
 > tssnvread -hia o -ha 0x01c08000 -sz 969 -k plat.cert
 

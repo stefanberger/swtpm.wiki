@@ -15,8 +15,11 @@ Use the following command line to create a TPM 1.2 certificate before starting s
 The EK certificate can be found at NVRAM location 0x1000f000 and the Platform certificate at 0x1000f002 [section 19.1.2 om [1]]. Both certificates are in DER format [2] with a 7-byte header [sections 7.4.4 and 7.4.5 in [3]]. Use the following commands from the tpm-tools package to read and display the contents of the certificate:
 
 ```
-> tpm_nvread -i 0x1000f000 -f ek.cert
-> tpm_nvread -i 0x1000f002 -f plat.cert
+# Take ownership of the TPM 1.2
+> tpm_takeownership
+# Use the owner password as the NVRAM password when prompted
+> tpm_nvread -i 0x1000f000 -f ek.cert -p
+> tpm_nvread -i 0x1000f002 -f plat.cert -p
 ```
 
 To display the certificates use the following command lines. Here we skip the 7 byte header.

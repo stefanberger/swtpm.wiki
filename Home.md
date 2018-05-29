@@ -42,7 +42,7 @@ This requires that libtpms has also been compiled for 32bit.
 # Compile and install on Cygwin
 
     ./bootstrap.sh
-    ./configure --with-openssl --prefix=/usr
+    ./configure --with-openssl --prefix=/usr --with-tss-user=<your username> --with-tss-group=None
     make -j4
     make -j4 check
     make install

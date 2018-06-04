@@ -33,7 +33,7 @@ Since the swtpm is fully implemented in software its security is not as strong a
 This requires that libtpms has also been compiled for 32bit.
 
     ./bootstrap.sh
-    CFLAGS="-m32" ./configure --with-openssl --prefix=/usr --libdir=/lib
+    PKG_CONFIG_PATH=/usr/lib/pkgconfig/ CFLAGS="-m32" ./configure --with-openssl --prefix=/usr --libdir=/lib
     make clean
     make -j4
     make -j4 check

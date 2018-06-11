@@ -56,3 +56,12 @@ This requires that libtpms has also been compiled for 32bit.
     sudo gmake install
     gmake check
     sudo gmake install
+
+# Building RPMs (Fedora, RedHat)
+
+    mkdir -p ~/rpmbuild/SOURCES
+    ./bootstrap.sh
+    ./configure --with-openssl --prefix=/usr
+    make dist
+    cp swtpm-0.?.?.tar.gz ~/rpmbuild/SOURCES
+    rpmbuild -ba dist/swtpm.spec --define "crypto_subsystem openssl"

@@ -27,7 +27,7 @@ The following are some more advanced tests of the TPM 2 using the IBM TSS stack 
 
 ## Hibernation
 
-Tested this with CentOS and SeaBIOS:
+Tested this with CentOS and SeaBIOS. In case of problems, please try without attached TPM as well.
 
 ```
 > export TPM_INTERFACE_TYPE=dev

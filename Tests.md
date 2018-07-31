@@ -24,3 +24,18 @@ The following are some more advanced tests of the TPM 2 using the IBM TSS stack 
 > tssnvwrite -ha 0x01000000 -ic test -pwdn good
 
 ```
+
+## Hibernation
+
+Tested this with CentOS and SeaBIOS:
+
+```
+> export TPM_INTERFACE_TYPE=dev
+> tsspcrread -ha 1
+
+# Initiate hibernation
+systemctl hibernate
+
+# Restart the VM and display the PCR again -- the value has to be the same as before
+> tsspcrread -ha 1
+```

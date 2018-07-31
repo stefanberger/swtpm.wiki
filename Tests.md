@@ -27,7 +27,7 @@ The following are some more advanced tests of the TPM 2 using the IBM TSS stack 
 
 ## Hibernation
 
-Tested this with CentOS and SeaBIOS. In case of problems, please try without attached TPM as well.
+I tested this with CentOS and SeaBIOS as firmware. It may take quite some time for the display to come back and accept keyboard input. The best is to patiently wait for the screen to reappear and not cause keyboard inputs. In case of problems, please try without attached TPM as well.
 
 ```
 > export TPM_INTERFACE_TYPE=dev

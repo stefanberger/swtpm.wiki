@@ -18,7 +18,7 @@ Since the swtpm is fully implemented in software its security is not as strong a
 # Compile and install on Linux
 
     sudo dnf builddep dist/swtpm.spec
-    ./bootstrap.sh
+    ./autogen.sh
     ./configure --with-openssl --prefix=/usr
     make -j4
     # Depending on how many CPUs you have, choose the -j parameter 
@@ -32,7 +32,7 @@ Since the swtpm is fully implemented in software its security is not as strong a
 
 This requires that libtpms has also been compiled for 32bit.
 
-    ./bootstrap.sh
+    ./autogen.sh
     PKG_CONFIG_PATH=/usr/lib/pkgconfig/ CFLAGS="-m32" ./configure --with-openssl --prefix=/usr --libdir=/lib
     make clean
     make -j4
@@ -41,7 +41,7 @@ This requires that libtpms has also been compiled for 32bit.
 
 # Compile and install on Cygwin
 
-    ./bootstrap.sh
+    ./autogen.sh
     ./configure --with-openssl --prefix=/usr --with-tss-user=<your username> --with-tss-group=None
     make -j4
     make -j4 check
@@ -49,7 +49,7 @@ This requires that libtpms has also been compiled for 32bit.
 
 # Compile and install on OpenBSD
 
-    ./bootstrap
+    ./autogen.sh
     CFLAGS="-O2" ./configure --with-openssl --prefix=/usr --without-cuse --with-tss-user=root --with-tss-group=wheel
     gmake -j 4
     # the following solves lazy linking problem...
@@ -60,7 +60,7 @@ This requires that libtpms has also been compiled for 32bit.
 # Building RPMs (Fedora, RedHat)
 
     mkdir -p ~/rpmbuild/SOURCES
-    ./bootstrap.sh
+    ./autogen.sh
     ./configure --with-openssl --prefix=/usr
     make dist
     cp swtpm-0.?.?.tar.gz ~/rpmbuild/SOURCES

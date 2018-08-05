@@ -10,11 +10,6 @@ Swtpm builds on top of [libtpms](https://github.com/stefanberger/libtpms/wiki) t
 
 Since the swtpm is fully implemented in software its security is not as strong as that of a hardware TPM. When the swtpm process is running, process ownership governs who can peek into the process and find secrets there, by hooking gdb to it for example. The persistent state the swtpm keeps is written into files and those are protected by file ownership and file access permission flags. Whoever can access those files can extract its secrets. To protect the state, a user can use a secret to encrypt the state, which will make it more difficult for an administrator to extract secrets from the swtpm's state files but does not prevent the administrator from peeking into the running swtpm process. Running the swtpm in a shielded environment using a technology like Intel's SGX, or AMD's SME, can likely help address this issue.
 
-## To-do list
-
-- TPM 2 preview branch: Replace the TPM 2 commands created using bash in src/swtpm_setup/swtpm_setup.sh.in with invocations of command line utilities from a TPM 2 TSS available on the distros we care about (packages must be available for current versions).
-
-
 # Compile and install on Linux
 
     sudo dnf builddep dist/swtpm.spec

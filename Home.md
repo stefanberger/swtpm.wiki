@@ -13,8 +13,7 @@ Since the swtpm is fully implemented in software its security is not as strong a
 # Compile and install on Linux
 
     sudo dnf builddep dist/swtpm.spec
-    ./autogen.sh
-    ./configure --with-openssl --prefix=/usr
+    ./autogen.sh --with-openssl --prefix=/usr
     make -j4
     # Depending on how many CPUs you have, choose the -j parameter 
     # carefully for the next command. The tests work on Raspberry PI 2
@@ -27,8 +26,7 @@ Since the swtpm is fully implemented in software its security is not as strong a
 
 This requires that libtpms has also been compiled for 32bit.
 
-    ./autogen.sh
-    PKG_CONFIG_PATH=/usr/lib/pkgconfig/ CFLAGS="-m32" ./configure --with-openssl --prefix=/usr --libdir=/lib
+    PKG_CONFIG_PATH=/usr/lib/pkgconfig/ CFLAGS="-m32" ./autogen.sh --with-openssl --prefix=/ --libdir=/lib
     make clean
     make -j4
     make -j4 check
@@ -36,16 +34,14 @@ This requires that libtpms has also been compiled for 32bit.
 
 # Compile and install on Cygwin
 
-    ./autogen.sh
-    ./configure --with-openssl --prefix=/usr --with-tss-user=<your username> --with-tss-group=None
+    ./autogen.sh --with-openssl --prefix=/ --with-tss-user=<your username> --with-tss-group=None
     make -j4
     make -j4 check
     make install
 
 # Compile and install on OpenBSD
 
-    ./autogen.sh
-    CFLAGS="-O2" ./configure --with-openssl --prefix=/usr --without-cuse --with-tss-user=root --with-tss-group=wheel
+    ./autogen.sh --with-openssl --prefix=/ --without-cuse --with-tss-user=root --with-tss-group=wheel
     gmake -j 4
     # the following solves lazy linking problem...
     sudo gmake install
@@ -55,8 +51,7 @@ This requires that libtpms has also been compiled for 32bit.
 # Building RPMs (Fedora, RedHat)
 
     mkdir -p ~/rpmbuild/SOURCES
-    ./autogen.sh
-    ./configure --with-openssl --prefix=/usr
+    ./autogen.sh --with-openssl --prefix=/usr
     make dist
     cp swtpm-0.?.?.tar.gz ~/rpmbuild/SOURCES
     rpmbuild -ba dist/swtpm.spec --define "crypto_subsystem openssl"

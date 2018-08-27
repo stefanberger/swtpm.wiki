@@ -1,0 +1,2 @@
+* Older versions of the TPM 1.2 NVRAM tpm-tools are not working correctly, which results in failures in the `test_parameters` test case Test 15. The bug has been fixed in recent versions of the tpm-tools package.
+* Some versions of the gnutls tools (gnutls-utils-3.6.3-2.fc28.x86_64) cannot read ECC public keys, which causes a failure of the `test_tpm2_swtpm_cert_ecc` test case. This has been fixed in gnutls.

@@ -48,7 +48,7 @@ This requires that libtpms has also been compiled for 32bit.
     gmake check
     sudo gmake install
 
-# Compile on OS/X
+# Compile on OS X
 
     # Not familiar with this platform...; libtpms was installed into /User/adminuser/lib
     brew install socat gawk gnutls [...]

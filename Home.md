@@ -65,3 +65,12 @@ This requires that libtpms has also been compiled for 32bit.
     make dist
     cp swtpm-0.?.?.tar.gz ~/rpmbuild/SOURCES
     rpmbuild -ba dist/swtpm.spec --define "crypto_subsystem openssl"
+
+# Build Deb package (Ubuntu, Debian)
+
+    # At this point libtpms library and development packages should be installed.
+    # There should be no libtpms installed in /lib or /lib64 since this may create problems
+    # when dh_shlibdeps tries to determine package dependencies
+    ./autogen.sh
+    make dist
+    dpkg-buildpackage -us -uc -j4

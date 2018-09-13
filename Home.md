@@ -71,6 +71,4 @@ This requires that libtpms has also been compiled for 32bit.
     # At this point libtpms library and development packages should be installed.
     # There should be no libtpms installed in /lib or /lib64 since this may create problems
     # when dh_shlibdeps tries to determine package dependencies
-    ./autogen.sh
-    make dist
     dpkg-buildpackage -us -uc -j4

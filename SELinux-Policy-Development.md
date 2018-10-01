@@ -2,7 +2,7 @@ For the SELinux policy development the following command lines have been useful:
 
 ```
 # Disable the don't audit statements in the policy to see everything that fails
-> semodule --disable_dontaudit --build
+> sudo semodule --disable_dontaudit --build
 
 # Have audit2allow create a policy with all the rules that fail; then fish out the
 # rules that are relevant for swtpm, which are those related to svirt_t and svirt_tcg_t
@@ -19,4 +19,7 @@ For the SELinux policy development the following command lines have been useful:
 
 # Load the new swtpm SELinux policy packages
 > sudo semodule --install src/selinux/swtpm.pp.bz2 src/selinux/swtpm_svirt.pp.bz2
+
+# At the end go back to enabling the don't audit rules
+> sudo semodule --build
 ```

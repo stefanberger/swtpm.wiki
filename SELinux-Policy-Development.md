@@ -11,7 +11,7 @@ For the SELinux policy development the following command lines have been useful:
 # move swtpm related rules from mypolicy.te into src/selinux/swtpm_svirt.te
 > gedit mypolicy.te src/selinux/swtpm_svirt.te
 
-# build the SELinux policy package rules
+# build the SELinux policy packages
 > make -j4
 
 # Remove the old swtpm SELinux policy packages

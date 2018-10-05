@@ -2,6 +2,8 @@
 
 `swtpm_setup` can be used to simulate the manufacturing of a TPM and create certificates for a TPM 1.2 and TPM 2. The implementation for `swtpm_setup` follows TCG specifications as close as possible in regards to the contents of the certificates and the NVRAM locations. The created certificates are signed by a local Certificate Authority (CA) that is automatically created if found missing. By default the `swtpm-localca` tool is used for creating those certificates locally.
 
+The examples below assume that a user runs `swtpm_setup` to create the initial state of the TPM and then starts a QEMU VM with attached TPM that makes use of the initial state.
+
 ## TPM 1.2 certificates
 
 Use the following command line to create a TPM 1.2 certificate before starting swtpm.

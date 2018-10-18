@@ -29,6 +29,16 @@ The following are some more advanced tests of the TPM 2 using the IBM TSS stack 
 
 I tested this with CentOS and SeaBIOS as firmware. It may take quite some time for the display to come back and accept keyboard input. The best is to patiently wait for the screen to reappear and not cause keyboard inputs. In case of problems, please try without attached TPM as well.
 
+If you are trying this with libvirt, please make sure that the following is set in the domain XML:
+```
+[...]
+  <pm>
+    <suspend-to-mem enabled='yes'/>
+    <suspend-to-disk enabled='yes'/>
+  </pm>
+[...]
+```
+
 ```
 > export TPM_INTERFACE_TYPE=dev
 > tsspcrread -ha 1
@@ -36,6 +46,20 @@ I tested this with CentOS and SeaBIOS as firmware. It may take quite some time f
 # Initiate hibernation
 systemctl hibernate
 
-# Restart the VM and display the PCR again -- the value has to be the same as before
+# Restart the VM and display the PCR again -- the value of this PCR has to be the same as before (unless you change the firmware)
 > tsspcrread -ha 1
 ```
+
+## Suspend to RAM
+
+```
+> export TPM_INTERFACE_TYPE=dev
+> tsspcrread -ha 1
+
+# Initiate suspend to RAM
+systemctl suspend
+
+# Restart the VM and display the PCR again -- the value of all PCRs has to be the same
+> tsspcrread -ha 1
+```
+

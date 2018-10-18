@@ -29,6 +29,8 @@ The following are some more advanced tests of the TPM 2 using the IBM TSS stack 
 
 I tested this with CentOS and SeaBIOS as firmware. It may take quite some time for the display to come back and accept keyboard input. The best is to patiently wait for the screen to reappear and not cause keyboard inputs. In case of problems, please try without attached TPM as well.
 
+Please make sure that the firmware has support for the TPM interface you are using. If using SeaBIOS, the SeaBIOS menu indicates whether there is support for TPM and the TPM interface if the menu entry for TPM is shown.
+
 If you are trying this with libvirt, please make sure that the following is set in the domain XML:
 ```
 [...]

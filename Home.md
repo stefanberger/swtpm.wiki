@@ -1,4 +1,5 @@
-Welcome to the swtpm wiki!
+Welcome to the swtpm wiki!  [![Build Status](https://travis-ci.org/stefanberger/swtpm.png?branch=master)](https://travis-ci.org/stefanberger/swtpm)
+
 
 ## Goal
 

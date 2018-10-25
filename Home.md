@@ -1,4 +1,4 @@
-Welcome to the swtpm wiki!  [![Build Status](https://travis-ci.org/stefanberger/swtpm.png?branch=master)](https://travis-ci.org/stefanberger/swtpm)
+Welcome to the swtpm wiki!  [![Build Status](https://travis-ci.org/stefanberger/swtpm.png?branch=master)](https://travis-ci.org/stefanberger/swtpm) [![Coverage Status](https://coveralls.io/repos/github/stefanberger/swtpm/badge.svg?branch=coverall)](https://coveralls.io/github/stefanberger/swtpm?branch=coverall)
 
 
 ## Goal

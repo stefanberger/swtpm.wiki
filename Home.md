@@ -72,5 +72,5 @@ This requires that libtpms has also been compiled for 32bit.
     # At this point libtpms library and development packages should be installed.
     # There should be no libtpms installed in /lib or /lib64 since this may create problems
     # when dh_shlibdeps tries to determine package dependencies
-    sudo apt-get -y install  libfuse-dev libglib2.0-dev libgmp-dev expect libtasn1-dev socat tpm-tools python3-twisted gnutls-dev
+    sudo apt-get -y install  libfuse-dev libglib2.0-dev libgmp-dev expect libtasn1-dev socat tpm-tools python3-twisted gnutls-dev gnutls-bin
     dpkg-buildpackage -us -uc -j4

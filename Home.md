@@ -13,7 +13,8 @@ Since the swtpm is fully implemented in software its security is not as strong a
 
 # Compile and install on Linux
 
-    sudo dnf builddep dist/swtpm.spec
+    # Install dependencies using dnf (RHEL, Fedora)
+    sudo dnf -y install libtasn1-devel tpm-tools expect socat python3-twisted fuse-devel glib2-devel gnutls-devel gnutls-utils gnutls
     ./autogen.sh --with-openssl --prefix=/usr
     make -j4
     # Depending on how many CPUs you have, choose the -j parameter 

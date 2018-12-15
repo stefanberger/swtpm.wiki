@@ -70,4 +70,13 @@ This requires that libtpms has also been compiled for 32bit.
     # There should be no libtpms installed in /lib or /lib64 since this may create problems
     # when dh_shlibdeps tries to determine package dependencies
     sudo apt-get -y install  libfuse-dev libglib2.0-dev libgmp-dev expect libtasn1-dev socat tpm-tools python3-twisted gnutls-dev gnutls-bin
-    dpkg-buildpackage -us -uc -j4
+    dpkg-buildpackage -us -uc -j$(nproc)
+
+# Build on RHEL 6
+
+RHEL 6 doesn't have a recent version of gnutls and therefore won't be able to build swtpm_cert and the EK and platform certificates cannot be created.
+[Install python3](https://www.softwarecollections.org/en/scls/rhscl/rh-python35/) and then configure it as follows:
+
+     scl enable rh-python35 bash
+     # libtpms was configured with --libdir=/lib64
+     CFLAGS="-O1" PKG_CONFIG_PATH=/lib64/pkgconfig/ ./autogen.sh --prefix=/usr --libdir=/lib64 --without-selinux

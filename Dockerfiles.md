@@ -1,7 +1,7 @@
 This page has Dockerfiles for building libtpms in a Docker container. Please adapt them for your needs.
 
 ### Ubuntu 18.04 (from Rui Lopes <rgl@ruilopes.com>):
-
+```
 # cp -r ../libtpms/build .
 # docker build -t build-swtpm-ubuntu-18.04 -f Dockerfile.ubuntu-18.04 .
 # docker run --rm build-swtpm-ubuntu-18.04 | tar --extract --verbose
@@ -22,3 +22,4 @@ RUN mk-build-deps \
 RUN NOCONFIGURE=1 ./autogen.sh
 RUN dpkg-buildpackage -b -us -uc -j$(nproc)
 ENTRYPOINT tar --create --to-stdout /build/*.deb
+```

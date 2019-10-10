@@ -67,7 +67,7 @@ Alternatively, use the tss2 package, which allows us to write the data into file
 > tssnvread -hia o -ha 0x01c00002 -sz 928 -of ek.cert
 # get the size of the platform cert; here it is 969 bytes -- it may vary
 > tssnvreadpublic -ha 0x01c08000
-> tssnvread -hia o -ha 0x01c08000 -sz 969 -k plat.cert
+> tssnvread -hia o -ha 0x01c08000 -sz 969 -of plat.cert
 
 ```
 To display the certificates use the following command lines.

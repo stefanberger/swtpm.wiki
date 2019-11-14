@@ -9,7 +9,12 @@ swtpm socket --tpmstate dir=/tmp/myvtpm --tpm2 --ctrl type=tcp,port=2322 --serve
 Do some operations with the TSS stack in another terminal:
 ```
 export TPM_COMMAND_PORT=2321 TPM_PLATFORM_PORT=2322 TPM_SERVER_NAME=localhost TPM_SERVER_TYPE=raw
-tssstartup -v
+tssstartup
+tsspcrread -ha 10
+count 1 pcrUpdateCounter 21 
+ digest length 32
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 ```
 
 To reset swtpm run the following command:

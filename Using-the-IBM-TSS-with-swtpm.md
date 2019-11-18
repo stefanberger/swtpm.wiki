@@ -3,7 +3,8 @@ To use the IBM TSS for TPM 2 directly with swtpm, you can use the following comm
 Start swtpm in one terminal:
 ```
 mkdir /tmp/myvtpm
-swtpm socket --tpmstate dir=/tmp/myvtpm --tpm2 --ctrl type=tcp,port=2322 --server type=tcp,port=2321 --flags not-need-init
+swtpm socket --tpmstate dir=/tmp/myvtpm --tpm2 --ctrl type=tcp,port=2322 \
+   --server type=tcp,port=2321 --flags not-need-init
 ```
 
 Do some operations with the TSS stack in another terminal:

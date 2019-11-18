@@ -8,7 +8,9 @@ swtpm socket --tpmstate dir=/tmp/myvtpm --tpm2 --ctrl type=tcp,port=2322 --serve
 
 Do some operations with the TSS stack in another terminal:
 ```
-export TPM_COMMAND_PORT=2321 TPM_PLATFORM_PORT=2322 TPM_SERVER_NAME=localhost TPM_INTERFACE_TYPE=socsim TPM_SERVER_TYPE=raw
+export TPM_COMMAND_PORT=2321 TPM_PLATFORM_PORT=2322 \
+  TPM_SERVER_NAME=localhost TPM_INTERFACE_TYPE=socsim \
+  TPM_SERVER_TYPE=raw
 tssstartup
 tsspcrread -ha 10
 count 1 pcrUpdateCounter 21 

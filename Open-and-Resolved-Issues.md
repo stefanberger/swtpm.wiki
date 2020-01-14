@@ -1,5 +1,6 @@
 ## Open Issues
 
+* Ubuntu 16.04 build server for PPA fails the test suite due to 'bad systemcall' errors by `swtpm`. This is likely due to the seccomp profile. Unfortunately I cannot recreate the error on my 16.04 systems to see which syscall is causing this.
 * The tcsd (TrouSerS) package fails to install on Ubuntu on a system where `/dev/tpm0` is a TPM 2; it works fine if /dev/tpm0 is missing due to no TPM on the system; To have the issue resolved, the following bug report has been filed with Debian/Ubuntu: https://bugs.launchpad.net/ubuntu/+source/trousers/+bug/1802133
   * We need tcsd as part of swtpm-tools to be able to support virtualizing a TPM 1.2
   * Also see issue 88: https://github.com/stefanberger/swtpm/issues/88

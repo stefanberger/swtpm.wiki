@@ -1,4 +1,4 @@
-This page has Dockerfiles for building libtpms in a Docker container. Please adapt them for your needs.
+This page has Dockerfiles for building swtpm in a Docker container. Please adapt them for your needs.
 
 ### Ubuntu 18.04 (from Rui Lopes <rgl@ruilopes.com>):
 ```

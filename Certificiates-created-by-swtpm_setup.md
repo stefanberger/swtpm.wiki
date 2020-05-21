@@ -86,8 +86,8 @@ To display the certificates use the following command lines.
 Now we want to verify the EK certificate (ekcert.der) against the CA that created it. Assuming the default configuration
 was used by swtpm_setup, we would expect to find the CA's certificate files in `/var/lib/swtpm-localca`. The CA files of
 interest are:
-  - swtpm-localca-rootca-cert.pem: This is the root CA that was created
-  - issuercert.pem               : This is the intermediate CA that signed the CA certificate
+  - swtpm-localca-rootca-cert.pem: This is the root CA's certificate
+  - issuercert.pem               : This is the intermediate CA's certificate that signed the CA certificate
 
 
 We need to copy the above two files to the machine where we do the certificate verification and create a certificate bundle file from them. We also need to convert the DER formatted certificate into PEM format and then we can do the verfication.

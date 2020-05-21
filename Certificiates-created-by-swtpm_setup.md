@@ -90,7 +90,7 @@ interest are:
   - issuercert.pem               : This is the intermediate CA that signed the CA certificate
 
 
-We need to copy the above two files where we do the verification and create a certificate bundle file from them. We also need to convert the DER formatted certificate into PEM format and then we can do the verfication.
+We need to copy the above two files to the machine where we do the certificate verification and create a certificate bundle file from them. We also need to convert the DER formatted certificate into PEM format and then we can do the verfication.
 
 ```
 > openssl x509 -inform der -in ekcert.der -outform pem -out ekcert.pem

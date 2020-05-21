@@ -53,9 +53,9 @@ Note: The tpm2-tools version I am currently using does not allow to write the da
 
 ```
 # first get the indices and sizes of the certificates
-> tpm2_nvlist
-> tpm2_nvread --index 0x1c00002 -a 0x40000001 -s 928 -o 0
-> tpm2_nvread --index 0x1c08000 -a 0x40000001 -s 928 -o 0
+> tpm2_getcap handles-nv-index
+> tpm2_nvread 0x1c00002 > ekcert.der
+> tpm2_nvread 0x1c08000 > platcert.der
 ```
 
 Alternatively, use the tss2 package, which allows us to write the data into files:
@@ -64,18 +64,37 @@ Alternatively, use the tss2 package, which allows us to write the data into file
 > export TPM_INTERFACE_TYPE=dev TPM_DEVICE=/dev/tpmrm0
 # get the size of the EK cert; here it is is 928 bytes -- it may vary
 > tssnvreadpublic -ha 0x01c00002
-> tssnvread -hia o -ha 0x01c00002 -sz 928 -of ek.cert
+> tssnvread -hia o -ha 0x01c00002 -sz 928 -of ekcert.der
 # get the size of the platform cert; here it is 969 bytes -- it may vary
 > tssnvreadpublic -ha 0x01c08000
-> tssnvread -hia o -ha 0x01c08000 -sz 969 -of plat.cert
+> tssnvread -hia o -ha 0x01c08000 -sz 969 -of platcert.der
 
 ```
 To display the certificates use the following command lines.
 
 ```
-> openssl x509 -inform der -in plat.cert
-> openssl x509 -inform der -in ek.cert
+> openssl x509 -inform der -in platcert.der
+> openssl x509 -inform der -in ekcert.der
 ```
+
 [1] TCG TPM v2.0 Provisioning Guidance; Version 1.0, Revision 1.0; March 25, 2017 <br/>
 [2] TCG EK Credential Profile For TPM Family 2.0; Level 0; Specification Version 2.0, Revision 14; 4 November 2014 <br/>
 [3] TCG Platform Attribute Credential Profile; Specification Version 1.0, Revision 16; 16 January 2018 <br/>
+
+# Verifying your EK cert against the CA
+
+Now we want to verify the EK certificate (ekcert.der) against the CA that created it. Assuming the default configuration
+was used by swtpm_setup, we would expect to find the CA's certificate files in `/var/lib/swtpm-localca`. The CA files of
+interest are:
+  - swtpm-localca-rootca-cert.pem: This is the root CA that was created
+  - issuercert.pem               : This is the intermediate CA that signed the CA certificate
+
+
+We need to copy the above two files where we do the verification and create a certificate bundle file from them. We also need to convert the DER formatted certificate into PEM format and then we can do the verfication.
+
+```
+> openssl x509 -inform der -in ekcert.der -outform pem -out ekcert.pem
+> cat swtpm-localca-rootca-cert.pem issuercert.pem > bundle.pem
+> openssl verify -CAfile bundle.pem ekcert.pem
+ekcert.pem: OK
+```

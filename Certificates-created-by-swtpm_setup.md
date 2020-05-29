@@ -45,11 +45,16 @@ Use the following command line to create a TPM 2 certificate before starting swt
 > sudo swtpm_setup --tpmstate /tmp/mytpm2 --create-ek-cert --create-platform-cert --allow-signing --tpm2
 ```
 
-The RSA EK certificate can be found at NVRAM location 0x01c00002 [1] and the Platform certificate at 0x01c08000. Both certificates are in DER format [2, 3]. Since the `--allow-signing` parameter was used, the EK Template was written into 0x01c0004.
+The RSA EK certificate can be found at different NVRAM locations, depending on whether an RSA or elliptic curve key was created [1]. The following locations are supported:
 
-Use the following commands from the tpm2-tools package to read and display the contents of the certificate:
+- 0x01c00002: RSA 2048
+- 0x01c0000a: NIST P-256 (secp256r1); up to swtpm 0.3
+- 0x01c00016: NIST P-384 (secp384r1); since swtpm 0.4
+- 0x01c0001c: RSA 3072 key; since swtpm 0.4
 
-Note: The tpm2-tools version I am currently using does not allow to write the data into files.
+The Platform certificate at 0x01c08000. All certificates are in DER format [2, 3]. Since the `--allow-signing` parameter was used, an EK Template for the RSA 2048 key was written into 0x01c0004.
+
+Use the following commands from the tpm2-tools package to read and display the contents of an RSA 2048 certificate:
 
 ```
 # first get the indices and sizes of the certificates
@@ -78,7 +83,7 @@ To display the certificates use the following command lines.
 ```
 
 [1] TCG TPM v2.0 Provisioning Guidance; Version 1.0, Revision 1.0; March 25, 2017 <br/>
-[2] TCG EK Credential Profile For TPM Family 2.0; Level 0; Specification Version 2.0, Revision 14; 4 November 2014 <br/>
+[2] TCG EK Credential Profile For TPM Family 2.0; Level 0; Specification Version 2.3, Revision 2; 9 March 2020 (Draft) <br/>
 [3] TCG Platform Attribute Credential Profile; Specification Version 1.0, Revision 16; 16 January 2018 <br/>
 
 # Verifying your EK cert against the CA

@@ -52,7 +52,7 @@ The RSA EK certificate can be found at different NVRAM locations, depending on w
 - 0x01c00016: NIST P-384 (secp384r1); since swtpm 0.4
 - 0x01c0001c: RSA 3072 key; since swtpm 0.4
 
-The Platform certificate at 0x01c08000. All certificates are in DER format [2, 3]. Since the `--allow-signing` parameter was used, an EK Template for the RSA 2048 key was written into 0x01c0004.
+The Platform certificate can be found at 0x01c08000. All certificates are in DER format [2, 3]. Since the `--allow-signing` parameter was used, an EK Template for the RSA 2048 key was written into 0x01c0004.
 
 Use the following commands from the tpm2-tools package to read and display the contents of an RSA 2048 certificate:
 

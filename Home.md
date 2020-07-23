@@ -104,7 +104,7 @@ RHEL 6 doesn't have a recent version of gnutls and therefore won't be able to bu
      # the installation of trouser may not have created tss group and user, so we have to create them
      sudo zypper install system-user-tss
      # tcsd requires that its files be user/group root/tss, so configure swtpm this way
-     ./autogen --prefix=/usr --libdir=/usr/lib64 --with-openssl --with-tss-user=root --with-tss-group=tss
+     ./autogen.sh --prefix=/usr --libdir=/usr/lib64 --with-openssl --with-tss-user=root --with-tss-group=tss
      make -j4
      sudo make check -j4
      sudo make install

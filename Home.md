@@ -98,7 +98,7 @@ RHEL 6 doesn't have a recent version of gnutls and therefore won't be able to bu
      # libtpms was configured with --libdir=/lib64
      CFLAGS="-O1" PKG_CONFIG_PATH=/lib64/pkgconfig/ ./autogen.sh --prefix=/usr --libdir=/lib64 --without-selinux
 
-# Build on OpenSUSE (Tumbleweed)
+# Compile and install on openSUSE (Tumbleweed)
 
      sudo zypper install -y socat net-tools-deprecated libtasn1-devel gnutls-devel libseccomp-devel tpm-tools trousers
      # the installation of trouser may not have created tss group and user, so we have to create them

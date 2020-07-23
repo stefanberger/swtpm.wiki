@@ -100,10 +100,12 @@ RHEL 6 doesn't have a recent version of gnutls and therefore won't be able to bu
 
 # Build on OpenSUSE (Tumbleweed)
 
-     sudo zypper install -y socat net-tools-deprecated libtasn1-devel gnutls-devel libseccomp-devel
-     ./autogen --prefix=/usr --libdir=/usr/lib64 --with-openssl
+     sudo zypper install -y socat net-tools-deprecated libtasn1-devel gnutls-devel libseccomp-devel tpm-tools trousers
+     # the installation of trouser may not have created tss group and user, so we have to create them
+     id -u tss || sudo groupadd -g 59 tss
+     id -g tss || sudo useradd -g tss -u 59 tss
+     # tcsd requires that its files be user/group root/tss, so configure swtpm this way
+     ./autogen --prefix=/usr --libdir=/usr/lib64 --with-openssl --with-tss-user=root --with-tss-group=tss
      make -j4
-     make check -j4
+     sudo make check -j4
      sudo make install
-
-     

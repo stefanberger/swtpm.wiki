@@ -97,3 +97,13 @@ RHEL 6 doesn't have a recent version of gnutls and therefore won't be able to bu
      scl enable rh-python35 bash
      # libtpms was configured with --libdir=/lib64
      CFLAGS="-O1" PKG_CONFIG_PATH=/lib64/pkgconfig/ ./autogen.sh --prefix=/usr --libdir=/lib64 --without-selinux
+
+# Build on OpenSUSE (Tumbleweed)
+
+     sudo zypper install -y socat net-tools-deprecated libtasn1-devel gnutls-devel libseccomp-devel
+     ./autogen --prefix=/usr --libdir=/usr/lib64 --with-openssl
+     make -j4
+     make check -j4
+     sudo make install
+
+     

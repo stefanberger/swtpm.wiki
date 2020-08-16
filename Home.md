@@ -108,3 +108,13 @@ RHEL 6 doesn't have a recent version of gnutls and therefore won't be able to bu
      make -j4
      sudo make check -j4
      sudo make install
+
+# Compile and install on Alpine
+
+     sudo apk add socat gawk libtasn1-dev gnutls gnutls-utils gnutls-dev expect python3 libseccomp-dev
+     # for simplicity reasons using root/root for tss-user/tss-group
+     ./autogen.sh --prefix=/usr --libdir=/usr/lib --with-openssl --with-tss-user=root --with-tss-group=root
+     make -j4
+     sudo make check -j4
+     sudo make install
+

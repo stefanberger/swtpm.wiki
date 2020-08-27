@@ -1,3 +1,5 @@
+**Notice: Please follow the below instructions only if there are no members in the `tss` group (`getent group tss`) and if you do not plan to add members to the `tss` group on your host. This will otherwise give them access to the CA's signing key. If this is not the case on your system, then don't enable vTPM 1.2 on it following the below procedure.**
+
 On some distros it is not easily possible to start a VM with an attached vTPM 1.2. This issue is most often related to ownership requirements of `tcsd` for its configuration file and these ownership requirements have to be known by `swtpm` and `libvirt`. The easiest way to find out what ownership requirements `tcsd` has on the configuration is to run the following commands:
 
 ```

@@ -56,7 +56,7 @@ To determine which certificates are available run the following command:
 
 ```
 > tssgetcapability -cap 1 -pr 0x01c00000
-3 handles
+4 handles
         01c00002
         01c00004
         01c00016

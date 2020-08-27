@@ -9,17 +9,19 @@ To configure libvirt, modify the configuration file `/etc/libvirt/qemu.conf` to 
 # Default is 'tss'; this is the same user that tcsd (TrouSerS) installs
 # and uses; alternative is 'root'
 #
-swtpm_user = "tss"
-swtpm_group = "root"
+swtpm_user = "qemu"
+swtpm_group = "qemu"
 [...]
 ```
-
-The rationale here is that with the `tss` user we can drop (some) privileges when libvirt is running `swtpm_setup` and `swtpm`. Besides this only root can ever become the `tss` user. Normal users, however, can be added to the `tss` group for the purpose of having access to `/dev/tpm0` or `/dev/tpmrm0`. So it's better to set the swtpm_group to `root`.
-
-On systems with swtpm 0.3.x and older, this will now disable the usage of vTPM 1.2. To be able to use a vTPM 1.2, please use swtpm-0.4.0 which can be run by any user.
 
 Now we need to adjust access to the CA's files:
 
 ```
-> chown -R tss:root /var/lib/swtpm-localca
+chown qemu:root /var/lib/swtpm-localca
+chown -R qemu:root /var/lib/swtpm-localca
 ```
+
+The rationale here is that with the `qemu` user we can drop privileges when libvirt is running `swtpm_setup` and `swtpm`. Besides this only root can ever become the `qemu` user. There should be no reason to add normal user to the `qemu` group.
+
+On systems with swtpm 0.3.x and older, this will now disable the usage of vTPM 1.2. To be able to use a vTPM 1.2, please use swtpm-0.4.0 which can be run by any user.
+

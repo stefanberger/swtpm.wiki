@@ -19,16 +19,16 @@ The EK certificate can be found at NVRAM location 0x1000f000 and the Platform ce
 ```
 # Take ownership of the TPM 1.2
 > tpm_takeownership
-# Use the owner password as the NVRAM password when prompted
-> tpm_nvread -i 0x1000f000 -f ek.cert -p
-> tpm_nvread -i 0x1000f002 -f plat.cert -p
+# Use the owner password as the NVRAM password when prompted; we skip the header using '-n 7'
+> tpm_nvread -i 0x1000f000 -f ekcert.der -p -n 7
+> tpm_nvread -i 0x1000f002 -f platcert.der -p -n 7
 ```
 
 To display the certificates use the following command lines. Here we skip the 7 byte header.
 
 ```
-> dd if=ek.cert skip=7 bs=1 | openssl x509 -inform der
-> dd if=plat.cert skip=7 bs=1 | openssl x509 -inform der
+> openssl x509 -inform der -in ekcert.der
+> openssl x509 -inform der -in platcert.der
 ```
 
 [1] TCG: TPM Main Part 2 TPM Structures Specification version 1.2 Level 2 Revision 116; 1 March 2011 <br/>
@@ -52,7 +52,18 @@ The RSA EK certificate can be found at different NVRAM locations, depending on w
 - 0x01c00016: NIST P-384 (secp384r1); since swtpm 0.4
 - 0x01c0001c: RSA 3072 key; since swtpm 0.4
 
-The Platform certificate can be found at 0x01c08000. All certificates are in DER format [2, 3]. Since the `--allow-signing` parameter was used, an EK Template for the RSA 2048 key was written into 0x01c0004.
+To determine which certificates are available run the following command:
+
+```
+> tssgetcapability -cap 1 -pr 0x01c00000
+3 handles
+        01c00002
+        01c00004
+        01c00016
+        01c08000
+```
+
+The Platform certificate can be found at index 0x01c08000. All certificates are in DER format [2, 3]. Since the `--allow-signing` parameter was used, an EK Template for the RSA 2048 key was written into 0x01c0004.
 
 Use the following commands from the tpm2-tools package to read and display the contents of an RSA 2048 certificate:
 
@@ -67,12 +78,8 @@ Alternatively, use the tss2 package, which allows us to write the data into file
 
 ```
 > export TPM_INTERFACE_TYPE=dev TPM_DEVICE=/dev/tpmrm0
-# get the size of the EK cert; here it is is 928 bytes -- it may vary
-> tssnvreadpublic -ha 0x01c00002
-> tssnvread -hia o -ha 0x01c00002 -sz 928 -of ekcert.der
-# get the size of the platform cert; here it is 969 bytes -- it may vary
-> tssnvreadpublic -ha 0x01c08000
-> tssnvread -hia o -ha 0x01c08000 -sz 969 -of platcert.der
+> tssnvread -hia o -ha 0x01c00002 -of ekcert.der
+> tssnvread -hia o -ha 0x01c08000 -of platcert.der
 
 ```
 To display the certificates use the following command lines.
@@ -95,7 +102,7 @@ interest are:
   - issuercert.pem               : This is the intermediate CA's certificate that signed the EK certificate
 
 
-We need to copy the above two files to the machine where we do the certificate verification and create a certificate bundle file from them. We also need to convert the DER formatted certificate into PEM format and then we can do the verfication.
+We need to copy the above two files to the machine where we do the certificate verification and create a certificate bundle file from them. We also need to convert the DER formatted certificate into PEM format and then we can do the verification.
 
 ```
 > openssl x509 -inform der -in ekcert.der -outform pem -out ekcert.pem

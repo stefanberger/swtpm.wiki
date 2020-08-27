@@ -14,7 +14,7 @@ swtpm_group = "root"
 [...]
 ```
 
-The rationale here is that with the `tss` user we can drop (some) privileges when running `swtpm_setup` and `swtpm` and only root can ever become tee `tss` user. Normal users, however, can be added to the `tss` group for the purpose of having access to `/dev/tpm0` or `/dev/tpmrm0`. So it's better to leave the swtpm_group as `root`.
+The rationale here is that with the `tss` user we can drop (some) privileges when libvirt is running `swtpm_setup` and `swtpm`. Besides this only root can ever become the `tss` user. Normal users, however, can be added to the `tss` group for the purpose of having access to `/dev/tpm0` or `/dev/tpmrm0`. So it's better to set the swtpm_group to `root`.
 
 On systems with swtpm 0.3.x and older, this will now disable the usage of vTPM 1.2. To be able to use a vTPM 1.2, please use swtpm-0.4.0 which can be run by any user.
 

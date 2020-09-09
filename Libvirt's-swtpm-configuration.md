@@ -24,9 +24,9 @@ total 28
 If necessary, you may want to adjust the directory and file ownership and permissions of the local CA by running the following commands. Make sure the private key files `signkey.pem` and `swtpm-localca-rootca-privkek.pem` are not accessible to everyone.
 
 ```
-#> sudo chown -R tss:root /var/lib/swtpm-localca/
-#> sudo chmod 600 /var/lib/swtpm-localca/*
-#> sudo chmod 644 /var/lib/swtpm-localca/certserial /var/lib/swtpm-localca/issuercert.pem /var/lib/swtpm-localca/swtpm-localca-rootca-privkey.pem
+sudo chown -R tss:root /var/lib/swtpm-localca/
+sudo chmod 600 /var/lib/swtpm-localca/*
+sudo chmod 644 /var/lib/swtpm-localca/certserial /var/lib/swtpm-localca/issuercert.pem /var/lib/swtpm-localca/swtpm-localca-rootca-privkey.pem
 ```
 
 The libvirt configuration file `/etc/libvirt/qemu.conf` can be adjusted to the user and group under which `swtpm_setup` and `swtpm` are run:

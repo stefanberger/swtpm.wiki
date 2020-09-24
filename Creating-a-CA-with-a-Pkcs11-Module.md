@@ -2,6 +2,8 @@ The following example sets up a local CA using a pkcs11 module as the (root) CA.
 
 We use softhsm2 as an example pkcs11 module since it is commonly available. `certtool` is part of the gnutls package.
 
+## Setting up SoftHSM2
+
 First we setup softhsm2:
 
 ```
@@ -25,6 +27,8 @@ The token has been initialized and is reassigned to slot 353319736
 ```
 
 We set `SOFTHSM2_CONF` to the location of our softhsm2 configuration file. In this particular case it would not have been necessary since the file at `${HOME}/.config/softhsm2/softhsm2.conf` is being searched automatically by softhsm2, but it makes clear where the file is located at.
+
+## Creating an RSA key
 
 Now we use certtool to create the private key for our root CA. We then create a self-signed certificate.
 
@@ -83,6 +87,8 @@ Generating a self signed certificate...
 Signing certificate...
 ```
 
+## Setting up a local CA and creating an EK certificate
+
 We now have our root CA's certificate in issuercert.pem. Let's set up a local CA and create an EK certificate. The signing key is the pkcs11 URI of the private key. We can pass the PIN either using `SWTPM_PKCS11_PIN` or `signingkey_password` (since swtpm 0.5.0) or append `?pin-value=my-pin` to the URI. We also write the softhsm2 environment variable into this file so that the softhsm2 pkcs11 module will find its configuration file.
 
 ```
@@ -113,6 +119,8 @@ Successfully created EK certificate locally.
 -rw-rw-r--. 1 stefanb stefanb 1015 Sep 18 14:05 ek.cert
 
 ```
+
+## Verifying the certificate chain
 
 Finally, we verify the certificate chain.
 

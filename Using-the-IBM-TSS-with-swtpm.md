@@ -40,10 +40,10 @@ Start swtpm in one terminal:
 New TPM device: /dev/tpm2 (major/minor = 253/2)
 ```
 
-Do some operations with the TSS stack in another terminal:
+Do some operations with the TSS stack in another terminal. Use the device as shown in the output above.
 ```
 export TPM_DEVICE=/dev/tpm2
-sudo chmod 777 /dev/tpm2
+sudo chmod 666 /dev/tpm2
 tsspcrread -ha 10
 count 1 pcrUpdateCounter 21 
  digest length 32

@@ -1,4 +1,4 @@
-To use the IBM TSS for TPM 2 directly with swtpm, you can use the following commands:
+To use the IBM TSS for TPM 2 directly with swtpm over sockets, you can use the following commands:
 
 Start swtpm in one terminal:
 ```

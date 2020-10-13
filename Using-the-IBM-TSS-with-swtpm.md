@@ -50,3 +50,10 @@ count 1 pcrUpdateCounter 21
  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 ```
+
+To reset swtpm run the following command:
+```
+swtpm_ioctl -i --tcp :2322
+```
+
+After the reset you must run `tssstartup` to be able to use swtpm again.

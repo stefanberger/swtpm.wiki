@@ -16,7 +16,7 @@ Swtpm builds on top of [libtpms](https://github.com/stefanberger/libtpms/wiki) t
 
 For announcements of swtpm releases and security issues, please subscribe to the swtpm-announce mailing list [here](https://groups.google.com/g/swtpm-announce).
 
-For user discussions, please subscribe to the swtpm-user mailing list [here](https://groups.google.com/u/1/g/swtpm-user)
+For user discussions, please subscribe to the swtpm-user mailing list [here](https://groups.google.com/u/1/g/swtpm-user).
 
 ## Security/Trust Model of the Software TPM
 

@@ -121,7 +121,7 @@ Using the tools from the tpm2-tools package (version 4.x):
 > tpm2_createek -c - -G rsa -u myek.tpm2 -c ekcontext.bin
 > tpm2_readpublic -c ekcontext.bin -f pem -o myek.pem
 > openssl rsa -pubin -in myek.pem -text -noout
-# Compare against ek.cert from 0x01c00002
+# Compare the modulus against ek.cert from 0x01c00002
 > openssl x509 -inform der -in ekcert.der -pubkey  -noout | openssl rsa -pubin -text -noout
 ```
 
@@ -129,6 +129,6 @@ Using the tss2 tools:
 
 ```
 > tsscreateek -cp -alg rsa
-# Compare against ek.cert from 0x01c00002
+# Compare the modulus against ek.cert from 0x01c00002
 > openssl x509 -inform der -in ekcert.der -pubkey  -noout | openssl rsa -pubin -text -noout
 ```

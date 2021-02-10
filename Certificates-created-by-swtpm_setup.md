@@ -110,3 +110,25 @@ We need to copy the above two files to the machine where we do the certificate v
 > openssl verify -CAfile bundle.pem ekcert.pem
 ekcert.pem: OK
 ```
+
+# Creating the EK
+
+The EK may not be stored in the TPM 2 but one has to create it using a command. Once we have that we can compare the public key from the RSA certificate with the key that we created and see that they are indeed the same.
+
+Using the tools from the tpm2-tools package (version 4.x):
+
+```
+> tpm2_createek -c - -G rsa -u myek.tpm2 -c ekcontext.bin
+> tpm2_readpublic -c ekcontext.bin -f pem -o myek.pem
+> openssl rsa -pubin -in myek.pem -text -noout
+# Compare against ek.cert from 0x01c00002
+> openssl x509 -inform der -in ekcert.der -pubkey  -noout | openssl rsa -pubin -text -noout
+```
+
+Using the tss2 tools:
+
+```
+> tsscreateek -cp -alg rsa
+# Compare against ek.cert from 0x01c00002
+> openssl x509 -inform der -in ekcert.der -pubkey  -noout | openssl rsa -pubin -text -noout
+```

@@ -14,7 +14,7 @@ Use the following command line to create a TPM 1.2 certificate before starting s
 > sudo swtpm_setup --tpmstate /tmp/mytpm1 --create-ek-cert --create-platform-cert
 ```
 
-The EK certificate can be found at NVRAM location 0x1000f000 and the Platform certificate at 0x1000f002 [section 19.1.2 om [1]]. Both certificates are in DER format [2] with a 7-byte header [sections 7.4.4 and 7.4.5 in [3]]. Use the following commands from the tpm-tools package to read and display the contents of the certificate:
+The EK certificate can be found at NVRAM location 0x1000f000 and the Platform certificate at 0x1000f002 [section 19.1.2 in [1]]. Both certificates are in DER format [2] with a 7-byte header [sections 7.4.4 and 7.4.5 in [3]]. Use the following commands from the tpm-tools package to read and display the contents of the certificate:
 
 ```
 # Take ownership of the TPM 1.2

@@ -51,4 +51,4 @@ To reset swtpm run the following command:
 swtpm_ioctl -i --tcp :2322
 ```
 
-After the reset you must run `tssstartup` to be able to use swtpm again.
+After the reset you must run `tpm2_startup -c` to be able to use swtpm again.

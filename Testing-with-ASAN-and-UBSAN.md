@@ -7,3 +7,5 @@ libtpms configure line: `CFLAGS="-fsanitize=address,undefined -g -fno-omit-frame
 swtpm configure line: `CFLAGS="-fsanitize=address,undefined -g -fno-omit-frame-pointer -fno-sanitize-recover" LIBS="-lasan -lubsan" ./autogen.sh --prefix=/usr --without-seccomp --without-cuse`
 
 breakpoint for gdb: `rbreak ^__ubsan_handle`
+
+Environment variable for complete backtraces: `LSAN_OPTIONS=fast_unwind_on_malloc=0`

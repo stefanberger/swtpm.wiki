@@ -2,8 +2,6 @@
 
 * [Windows BitLocker requesting recovery password after upgrade of QEMU from 5.1 to 5.2](https://lists.nongnu.org/archive/html/qemu-discuss/2020-12/msg00027.html): unlikely an issue related to swtpm or libtpms in the reported case but may be related to changes in PCR values due to measurements; also see this page [here](https://docs.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-recovery-guide-plan#what-causes-bitlocker-recovery) 
 
-* tpm2_createprimary of Fedora 28 (tpm2-tools-3.0.5) cannot handle the larger contexts/packets returned when creating a primary key and will crash when libtpms 0.8.0 (with 3072 bit RSA key support) is used; Clevis/Tang automated LUKS boots will also fail because of this
-
 * The tcsd (TrouSerS) package fails to install on Ubuntu on a system where `/dev/tpm0` is a TPM 2; it works fine if /dev/tpm0 is missing due to no TPM on the system; To have the issue resolved, the following bug report has been filed with Debian/Ubuntu: https://bugs.launchpad.net/ubuntu/+source/trousers/+bug/1802133
   * We need tcsd as part of swtpm-tools to be able to support virtualizing a TPM 1.2
   * Also see issue 88: https://github.com/stefanberger/swtpm/issues/88

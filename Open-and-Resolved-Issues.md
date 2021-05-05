@@ -1,5 +1,7 @@
 ## Open Issues
 
+* Related issue: Measured boot with UEFI/EDk2 in a QEMU VM is not working in Linux 5.9 .. 5.12.1 due to a kernel bug in [drivers/char/tpm/eventlog/acpi.c](https://elixir.bootlin.com/linux/v5.12.1/source/drivers/char/tpm/eventlog/acpi.c#L80). 
+
 * [Windows BitLocker requesting recovery password after upgrade of QEMU from 5.1 to 5.2](https://lists.nongnu.org/archive/html/qemu-discuss/2020-12/msg00027.html): unlikely an issue related to swtpm or libtpms in the reported case but may be related to changes in PCR values due to measurements; also see this page [here](https://docs.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-recovery-guide-plan#what-causes-bitlocker-recovery) 
 
 * The tcsd (TrouSerS) package fails to install on Ubuntu on a system where `/dev/tpm0` is a TPM 2; it works fine if /dev/tpm0 is missing due to no TPM on the system; To have the issue resolved, the following bug report has been filed with Debian/Ubuntu: https://bugs.launchpad.net/ubuntu/+source/trousers/+bug/1802133

@@ -1,6 +1,6 @@
 ## Open Issues
 
-* Related issue: Measured boot with UEFI/EDk2 in a QEMU VM is not working in Linux 5.9 .. 5.12.1 due to a kernel bug in [drivers/char/tpm/eventlog/acpi.c](https://elixir.bootlin.com/linux/v5.12.1/source/drivers/char/tpm/eventlog/acpi.c#L80). (expected) Resolved in 5.10.36, 5.11.20, 5.12.3; remains broken in 5.9.x.
+* Related issue: Measured boot with UEFI/EDk2 in a QEMU VM is not working in Linux 5.9 .. 5.12.1 due to a kernel bug in [drivers/char/tpm/eventlog/acpi.c](https://elixir.bootlin.com/linux/v5.12.1/source/drivers/char/tpm/eventlog/acpi.c#L80). Resolved in [5.10.36](https://elixir.bootlin.com/linux/v5.10.36/source/drivers/char/tpm/eventlog/acpi.c#L45), [5.11.20](https://elixir.bootlin.com/linux/v5.11.20/source/drivers/char/tpm/eventlog/acpi.c#L45), [5.12.3](https://elixir.bootlin.com/linux/v5.12.3/source/drivers/char/tpm/eventlog/acpi.c#L45); remains broken in [5.9.x](https://elixir.bootlin.com/linux/v5.9.16/source/drivers/char/tpm/eventlog/acpi.c#L43).
   * Patch: https://www.spinics.net/lists/linux-integrity/msg17219.html
 
 * [Windows BitLocker requesting recovery password after upgrade of QEMU from 5.1 to 5.2](https://lists.nongnu.org/archive/html/qemu-discuss/2020-12/msg00027.html): unlikely an issue related to swtpm or libtpms in the reported case but may be related to changes in PCR values due to measurements; also see this page [here](https://docs.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-recovery-guide-plan#what-causes-bitlocker-recovery) 

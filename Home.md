@@ -62,7 +62,7 @@ CHklMi79wKcJ7OA73g==
 # Compile and install on Linux
 
     # Install dependencies using dnf (RHEL, Fedora)
-    sudo dnf -y install libtasn1-devel tpm-tools expect socat python3-twisted fuse-devel glib2-devel gnutls-devel gnutls-utils gnutls
+    sudo dnf -y install libtasn1-devel tpm-tools expect socat python3-twisted fuse-devel glib2-devel gnutls-devel gnutls-utils gnutls json-glib-devel
     ./autogen.sh --with-openssl --prefix=/usr
     make -j4
     # Depending on how many CPUs you have, choose the -j parameter 
@@ -127,7 +127,7 @@ RHEL 6 doesn't have a recent version of gnutls and therefore won't be able to bu
 
 # Compile and install on openSUSE (Tumbleweed)
 
-     sudo zypper install -y socat net-tools-deprecated libtasn1-devel gnutls-devel libseccomp-devel tpm-tools trousers
+     sudo zypper install -y socat net-tools-deprecated libtasn1-devel gnutls-devel libseccomp-devel tpm-tools trousers json-glib-devel
      # the installation of trouser may not have created tss group and user, so we have to create them
      sudo zypper install system-user-tss
      # tcsd requires that its files be user/group root/tss, so configure swtpm this way
@@ -138,7 +138,7 @@ RHEL 6 doesn't have a recent version of gnutls and therefore won't be able to bu
 
 # Compile and install on Alpine
 
-     sudo apk add socat gawk libtasn1-dev gnutls gnutls-utils gnutls-dev expect python3 libseccomp-dev
+     sudo apk add socat gawk libtasn1-dev gnutls gnutls-utils gnutls-dev expect python3 libseccomp-dev json-glib-dev
      # for simplicity reasons using root/root for tss-user/tss-group
      ./autogen.sh --prefix=/usr --libdir=/usr/lib --with-openssl --with-tss-user=root --with-tss-group=root
      make -j4

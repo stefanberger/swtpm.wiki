@@ -1,7 +1,21 @@
 ## Open Issues
 
-* Related issue: Measured boot with UEFI/EDk2 in a QEMU VM is not working in Linux 5.9 .. 5.12.1 due to a kernel bug in [drivers/char/tpm/eventlog/acpi.c](https://elixir.bootlin.com/linux/v5.12.1/source/drivers/char/tpm/eventlog/acpi.c#L80). Resolved in [5.10.36](https://elixir.bootlin.com/linux/v5.10.36/source/drivers/char/tpm/eventlog/acpi.c#L45), [5.11.20](https://elixir.bootlin.com/linux/v5.11.20/source/drivers/char/tpm/eventlog/acpi.c#L45), [5.12.3](https://elixir.bootlin.com/linux/v5.12.3/source/drivers/char/tpm/eventlog/acpi.c#L45); remains broken in [5.9.x](https://elixir.bootlin.com/linux/v5.9.16/source/drivers/char/tpm/eventlog/acpi.c#L43).
-  * Patch: https://www.spinics.net/lists/linux-integrity/msg17219.html
+* Related issue with libvirt 7.5 and earlier: swtpm v0.7.0 and later does not work properly on Ubuntu system. The reason is that libvirt needs to have its swtpm AppArmor policy updated with [this patch](https://github.com/libvirt/libvirt/commit/1c78675c6c41380d387967536ad55410fcb2acde). Error messages like this one appear in the VM: 
+```
+[    1.392901] tpm_tis MSFT0101:00: 2.0 TPM (device-id 0x1, rev-id 1)
+[    1.395489] tpm tpm0: A TPM error (257) occurred attempting the self test00001 BXPC 00000001)
+[    1.398182] tpm tpm0: A TPM error (257) occurred attempting the self test
+```
+The swtpm log (`/var/log/swtpm/libvirt/qemu/<vm name>-swtpm.log`) shows errors like this one:
+```
+SWTPM_NVRAM_StoreData: Error (fatal) opening /var/lib/libvirt/swtpm/7cf29f14-a170-4e33-bece-1f1e4c7e10b7/tpm2 for
+ fsync failed, Permission denied
+libtpms/tpm2: Entering failure mode; code: 3, location: ExecuteCommand line 308
+libtpms/tpm2: TPM2_Process: Entered failure mode through command:
+80 01 00 00 00 0c 00 00 01 44 00 00 
+```
+The reason for this failure is that the AppArmor policy denies the fsync on the directory.
+
 
 * [Windows BitLocker requesting recovery password after upgrade of QEMU from 5.1 to 5.2](https://lists.nongnu.org/archive/html/qemu-discuss/2020-12/msg00027.html): unlikely an issue related to swtpm or libtpms in the reported case but may be related to changes in PCR values due to measurements; also see this page [here](https://docs.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-recovery-guide-plan#what-causes-bitlocker-recovery) 
 
@@ -13,6 +27,9 @@
   * Using the host's TPM 1.2 as a CA will not work
 
 ## Resolved Issues
+
+* Related issue: Measured boot with UEFI/EDk2 in a QEMU VM is not working in Linux 5.9 .. 5.12.1 due to a kernel bug in [drivers/char/tpm/eventlog/acpi.c](https://elixir.bootlin.com/linux/v5.12.1/source/drivers/char/tpm/eventlog/acpi.c#L80). Resolved in [5.10.36](https://elixir.bootlin.com/linux/v5.10.36/source/drivers/char/tpm/eventlog/acpi.c#L45), [5.11.20](https://elixir.bootlin.com/linux/v5.11.20/source/drivers/char/tpm/eventlog/acpi.c#L45), [5.12.3](https://elixir.bootlin.com/linux/v5.12.3/source/drivers/char/tpm/eventlog/acpi.c#L45); remains broken in [5.9.x](https://elixir.bootlin.com/linux/v5.9.16/source/drivers/char/tpm/eventlog/acpi.c#L43).
+  * Patch: https://www.spinics.net/lists/linux-integrity/msg17219.html
 
 * Signing with pkcs11 keys does not finish / work and when running `p11-tool --list-tokens` as a non-root user we get pop up windows to authenticate with PC/SC daemon. The easiest solution seems to be to turn the PC/SC daemon off: `sudo systemctl disable pcsdc; sudo systemctl stop pcsdc`
 

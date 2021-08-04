@@ -15,3 +15,22 @@ if ! is_tpm12; then
         echo "Not a TPM 1.2"
 fi
 ```
+
+Trigger a self-test on a TPM 2 listening on command port 2321 with the `disconnect` flag:
+
+```
+swtpm socket \
+    --tpmstate dir=/tmp/myvtpm2 \
+    --tpm2 \
+    --ctrl type=tcp,port=2322 \
+    --server type=tcp,port=2321,disconnect \
+    --flags not-need-init,startup-clear
+```
+
+```
+
+exec 100<>/dev/tcp/localhost/2321
+echo -en '\x80\x01\x00\x00\x00\x0b\x00\x00\x01\x43\x01'  >& 100
+od -tx1 <&100
+exec 100>&-
+```

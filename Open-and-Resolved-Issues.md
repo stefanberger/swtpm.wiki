@@ -28,6 +28,11 @@ The reason for this failure is that the AppArmor policy denies the fsync on the 
 
 ## Resolved Issues
 
+* libvirt migration issue with an attached vTPM in libvirt v6.10.0 and 7.0.0 due to [this patch](https://github.com/libvirt/libvirt/commit/5cde9dee8c70b17c458d031ab6cf71dce476eea).  It's been resolve with this [patch here](https://github.com/libvirt/libvirt/commit/f30aa2ec74a79f34700915b677f46ec476d2362d). VM migration may fail with complaints like this since SELinux labels could not be removed on the target host when the VM was the previously:
+```
+error: Requested operation is not valid: Setting different SELinux label on /var/lib/libvirt/swtpm/ecc.../tpm2/.lock which is already in use
+```
+
 * Related issue: Measured boot with UEFI/EDk2 in a QEMU VM is not working in Linux 5.9 .. 5.12.1 due to a kernel bug in [drivers/char/tpm/eventlog/acpi.c](https://elixir.bootlin.com/linux/v5.12.1/source/drivers/char/tpm/eventlog/acpi.c#L80). Resolved in [5.10.36](https://elixir.bootlin.com/linux/v5.10.36/source/drivers/char/tpm/eventlog/acpi.c#L45), [5.11.20](https://elixir.bootlin.com/linux/v5.11.20/source/drivers/char/tpm/eventlog/acpi.c#L45), [5.12.3](https://elixir.bootlin.com/linux/v5.12.3/source/drivers/char/tpm/eventlog/acpi.c#L45); remains broken in [5.9.x](https://elixir.bootlin.com/linux/v5.9.16/source/drivers/char/tpm/eventlog/acpi.c#L43).
   * Patch: https://www.spinics.net/lists/linux-integrity/msg17219.html
 

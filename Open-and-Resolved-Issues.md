@@ -28,7 +28,7 @@ The reason for this failure is that the AppArmor policy denies the fsync on the 
 
 ## Resolved Issues
 
-* libvirt migration issue with an attached vTPM in libvirt v6.10.0 and 7.0.0 due to [this patch](https://github.com/libvirt/libvirt/commit/5cde9dee8c70b17c458d031ab6cf71dce476eea).  It's been resolve with this [patch here](https://github.com/libvirt/libvirt/commit/f30aa2ec74a79f34700915b677f46ec476d2362d). VM migration may fail with complaints like this since SELinux labels could not be removed on the target host when the VM was the previously:
+* libvirt migration issue with an attached vTPM in libvirt v6.10.0 and 7.0.0 due to [this patch](https://github.com/libvirt/libvirt/commit/5cde9dee8c70b17c458d031ab6cf71dce476eea).  It's been resolve with this [patch here](https://github.com/libvirt/libvirt/commit/f30aa2ec74a79f34700915b677f46ec476d2362d). VM migration may fail with complaints like this since SELinux labels could not be removed on the target host upon VM teardown when the VM was there previously:
 ```
 error: Requested operation is not valid: Setting different SELinux label on /var/lib/libvirt/swtpm/ecc.../tpm2/.lock which is already in use
 ```

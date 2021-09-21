@@ -62,7 +62,7 @@ CHklMi79wKcJ7OA73g==
 # Compile and install on Linux
 
     # Install dependencies using dnf (RHEL, Fedora)
-    sudo dnf -y install libtasn1-devel tpm-tools expect socat python3-twisted fuse-devel glib2-devel gnutls-devel gnutls-utils gnutls json-glib-devel
+    sudo dnf -y install libtasn1-devel expect socat python3-twisted fuse-devel glib2-devel gnutls-devel gnutls-utils gnutls json-glib-devel
     ./autogen.sh --with-openssl --prefix=/usr
     make -j4
     # Depending on how many CPUs you have, choose the -j parameter 
@@ -113,7 +113,7 @@ This requires that libtpms has also been compiled for 32bit.
     # At this point libtpms library and development packages should be installed.
     # There should be no libtpms installed in /lib or /lib64 since this may create problems
     # when dh_shlibdeps tries to determine package dependencies
-    sudo apt-get -y install  libfuse-dev libglib2.0-dev libgmp-dev expect libtasn1-dev socat tpm-tools python3-twisted gnutls-dev gnutls-bin  libjson-glib-dev python3-setuptools softhsm2 libseccomp-dev
+    sudo apt-get -y install  libfuse-dev libglib2.0-dev libgmp-dev expect libtasn1-dev socat python3-twisted gnutls-dev gnutls-bin  libjson-glib-dev python3-setuptools softhsm2 libseccomp-dev
     dpkg-buildpackage -us -uc -j$(nproc)
 
 # Build on RHEL 6
@@ -127,8 +127,8 @@ RHEL 6 doesn't have a recent version of gnutls and therefore won't be able to bu
 
 # Compile and install on openSUSE (Tumbleweed)
 
-     sudo zypper install -y socat net-tools-deprecated libtasn1-devel gnutls-devel libseccomp-devel tpm-tools trousers json-glib-devel
-     # the installation of trouser may not have created tss group and user, so we have to create them
+     sudo zypper install -y socat net-tools-deprecated libtasn1-devel gnutls-devel libseccomp-devel json-glib-devel
+     # we have to created tss group and user
      sudo zypper install system-user-tss
      # tcsd requires that its files be user/group root/tss, so configure swtpm this way
      ./autogen.sh --prefix=/usr --libdir=/usr/lib64 --with-openssl --with-tss-user=root --with-tss-group=tss

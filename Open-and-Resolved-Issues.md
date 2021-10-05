@@ -1,6 +1,19 @@
 ## Open Issues
 
-* Related issue with libvirt 7.5 and earlier: swtpm v0.7.0 and later does not work properly on Ubuntu system. The reason is that libvirt needs to have its swtpm AppArmor policy updated with [this patch](https://github.com/libvirt/libvirt/commit/1c78675c6c41380d387967536ad55410fcb2acde). Error messages like this one appear in the VM: 
+* [Windows BitLocker requesting recovery password after upgrade of QEMU from 5.1 to 5.2](https://lists.nongnu.org/archive/html/qemu-discuss/2020-12/msg00027.html): unlikely an issue related to swtpm or libtpms in the reported case but may be related to changes in PCR values due to measurements; also see this page [here](https://docs.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-recovery-guide-plan#what-causes-bitlocker-recovery) 
+
+* The tcsd (TrouSerS) package fails to install on Ubuntu on a system where `/dev/tpm0` is a TPM 2; it works fine if /dev/tpm0 is missing due to no TPM on the system; To have the issue resolved, the following bug report has been filed with Debian/Ubuntu: https://bugs.launchpad.net/ubuntu/+source/trousers/+bug/1802133
+  * We need tcsd as part of swtpm-tools to be able to support virtualizing a TPM 1.2
+  * Also see issue 88: https://github.com/stefanberger/swtpm/issues/88
+
+* `tpmtool` is not packaged by Ubuntu as part of GnuTLS package
+  * Using the host's TPM 1.2 as a CA will not work
+
+## Resolved Issues
+
+* Resolved with [this patch](https://github.com/stefanberger/swtpm/commit/d755072372e18379bd82134c33b9d2f3bf52647d).
+
+Related issue with libvirt 7.5 and earlier: swtpm v0.7.0 and later does not work properly on Ubuntu system. The reason is that libvirt needs to have its swtpm AppArmor policy updated with [this patch](https://github.com/libvirt/libvirt/commit/1c78675c6c41380d387967536ad55410fcb2acde). Error messages like this one appear in the VM: 
 ```
 [    1.392901] tpm_tis MSFT0101:00: 2.0 TPM (device-id 0x1, rev-id 1)
 [    1.395489] tpm tpm0: A TPM error (257) occurred attempting the self test00001 BXPC 00000001)
@@ -14,19 +27,7 @@ libtpms/tpm2: Entering failure mode; code: 3, location: ExecuteCommand line 308
 libtpms/tpm2: TPM2_Process: Entered failure mode through command:
 80 01 00 00 00 0c 00 00 01 44 00 00 
 ```
-The reason for this failure is that the AppArmor policy denies the fsync on the directory.
-
-
-* [Windows BitLocker requesting recovery password after upgrade of QEMU from 5.1 to 5.2](https://lists.nongnu.org/archive/html/qemu-discuss/2020-12/msg00027.html): unlikely an issue related to swtpm or libtpms in the reported case but may be related to changes in PCR values due to measurements; also see this page [here](https://docs.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-recovery-guide-plan#what-causes-bitlocker-recovery) 
-
-* The tcsd (TrouSerS) package fails to install on Ubuntu on a system where `/dev/tpm0` is a TPM 2; it works fine if /dev/tpm0 is missing due to no TPM on the system; To have the issue resolved, the following bug report has been filed with Debian/Ubuntu: https://bugs.launchpad.net/ubuntu/+source/trousers/+bug/1802133
-  * We need tcsd as part of swtpm-tools to be able to support virtualizing a TPM 1.2
-  * Also see issue 88: https://github.com/stefanberger/swtpm/issues/88
-
-* `tpmtool` is not packaged by Ubuntu as part of GnuTLS package
-  * Using the host's TPM 1.2 as a CA will not work
-
-## Resolved Issues
+The reason for this failure is that the AppArmor policy denies the opening the directory for read-only to then be able to do fsync() on it.
 
 * libvirt migration issue with an attached vTPM in libvirt v6.10.0 and 7.0.0 due to [this patch](https://github.com/libvirt/libvirt/commit/5cde9dee8c70b17c458d031ab6cf71dce476eea).  It's been resolve with this [patch here](https://github.com/libvirt/libvirt/commit/f30aa2ec74a79f34700915b677f46ec476d2362d). VM migration may fail with complaints like this since SELinux labels could not be removed on the target host upon VM teardown when the VM was there previously:
 ```

@@ -108,6 +108,17 @@ This requires that libtpms has also been compiled for 32bit.
     make -j4
     make -j4 check
 
+# Compile on Ubuntu (21.04)
+    sudo apt-get install dh-autoreconf libssl-dev \
+         libtasn1-6-dev pkg-config libtpms-dev \
+         net-tools iproute2 libjson-glib-dev \
+         libgnutls28-dev expect gawk socat \
+         libseccomp-dev make -y
+    ./autogen.sh --with-openssl --prefix=/usr
+    make -j4
+    make -j4 check
+    sudo make install
+
 # Build Deb package (Ubuntu, Debian)
 
     # At this point libtpms library and development packages should be installed.

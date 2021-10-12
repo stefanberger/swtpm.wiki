@@ -1,4 +1,4 @@
-Detect whether a TPM 1.2 is on your system:
+ ### Detect whether a TPM 1.2 is on your system:
 
 ```
 function is_tpm12()
@@ -16,7 +16,7 @@ if ! is_tpm12; then
 fi
 ```
 
-Trigger a self-test on a TPM 2 listening on command port 2321 with the `disconnect` flag:
+## Trigger a self-test on a TPM 2 listening on command port 2321 with the `disconnect` flag:
 
 ```
 swtpm socket \

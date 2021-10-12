@@ -30,7 +30,6 @@ swtpm socket \
 ```
 
 ```
-
 exec 100<>/dev/tcp/localhost/2321
 echo -en '\x80\x01\x00\x00\x00\x0b\x00\x00\x01\x43\x01'  >& 100
 od -tx1 <&100

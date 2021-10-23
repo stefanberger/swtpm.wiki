@@ -42,7 +42,7 @@ Use the following command line to create a TPM 2 certificate before starting swt
 ```
 > sudo mkdir /tmp/mytpm2
 > sudo chown tss:root /tmp/mytpm2
-> sudo swtpm_setup --tpmstate /tmp/mytpm2 --create-ek-cert --create-platform-cert --allow-signing --tpm2
+> sudo swtpm_setup --tpmstate /tmp/mytpm2 --create-ek-cert --create-platform-cert --tpm2
 ```
 
 The RSA EK certificate can be found at different NVRAM locations, depending on whether an RSA or elliptic curve key was created [1]. The following locations are supported:
@@ -63,7 +63,7 @@ To determine which certificates are available run the following command:
         01c08000
 ```
 
-The Platform certificate can be found at index 0x01c08000. All certificates are in DER format [2, 3]. Since the `--allow-signing` parameter was used, an EK Template for the RSA 2048 key was written into 0x01c0004.
+The Platform certificate can be found at index 0x01c08000. All certificates are in DER format [2, 3].
 
 Use the following commands from the tpm2-tools package to read and display the contents of an RSA 2048 certificate:
 

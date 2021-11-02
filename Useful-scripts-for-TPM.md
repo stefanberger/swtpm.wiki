@@ -147,3 +147,17 @@ exec 100>&-
 </domain>
 
 ```
+
+## Has the firmware properly initialized the TPM 2?
+
+Either one of the following two commands has to fail. 
+
+With IBM TSS2 tools:
+```
+tsshierarchychangeauth -hi p -pwdn newpass
+```
+
+With Intel TSS2 tools:
+```
+tpm2_changeauth -c platform newpass
+```

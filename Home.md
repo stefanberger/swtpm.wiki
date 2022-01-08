@@ -122,10 +122,8 @@ This requires that libtpms has also been compiled for 32bit.
 # Build Deb package (Ubuntu, Debian)
 
     # At this point libtpms library and development packages MUST be installed.
-    # There should be no libtpms installed in /lib or /lib64 since this may create problems
-    # when dh_shlibdeps tries to determine package dependencies
     mk-build-deps -i
-    # if mk-build-deps creates issue, try this:
+    # if mk-build-deps creates issues, try this:
     sudo apt-get -y install dpkg-dev debhelper libssl-dev libtool net-tools libfuse-dev libglib2.0-dev libgmp-dev expect libtasn1-dev socat python3-twisted gnutls-dev gnutls-bin  libjson-glib-dev python3-setuptools softhsm2 libseccomp-dev gawk libtpms-dev
     dpkg-buildpackage -us -uc -j$(nproc)
 

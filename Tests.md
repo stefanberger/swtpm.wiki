@@ -51,6 +51,8 @@ systemctl hibernate
 # Restart the VM and display the PCR again -- the value of this PCR has to be the same as before (unless you change the firmware)
 > tsspcrread -ha 1
 ```
+Note: Hibernation does NOT use  TPM2_Shutdown(SU_STATE) + TPM2_Startup(SU_STATE) cycle.
+
 
 ## Suspend to RAM
 

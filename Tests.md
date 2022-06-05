@@ -51,7 +51,8 @@ systemctl hibernate
 # Restart the VM and display the PCR again -- the value of this PCR has to be the same as before (unless you change the firmware)
 > tsspcrread -ha 1
 ```
-Note: Hibernation uses TPM2_Shutdown(SU_STATE) before system shutdown (power-off) but when the machine starts the firmware does a TPM2_Startup(SU_CLEAR) and the system goes through a normal boot cycle until it restores the previous screen that was active when the 'systemctl hibernate' was issued. Due to TPM2_Startup() using SU_CLEAR all PCRs are initially in their reset state and then get 'extended' by the firmware.
+Note: 
+* With SeaBIOS: Hibernation uses TPM2_Shutdown(SU_STATE) before system shutdown (power-off) but when the machine starts the firmware does a TPM2_Startup(SU_CLEAR) and the system goes through a normal boot cycle until it restores the previous screen that was active when the 'systemctl hibernate' was issued. Due to TPM2_Startup() using SU_CLEAR all PCRs are initially in their reset state and then get 'extended' by the firmware.
 
 
 ## Suspend to RAM (ACPI S3)

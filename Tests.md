@@ -25,7 +25,7 @@ The following are some more advanced tests of the TPM 2 using the IBM TSS stack 
 
 ```
 
-## Hibernation
+## Hibernation (ACPI S4)
 
 I tested this with CentOS and SeaBIOS as firmware. It may take quite some time for the display to come back and accept keyboard input. The best is to patiently wait for the screen to reappear and not cause keyboard inputs. In case of problems, please try without attached TPM as well.
 
@@ -54,7 +54,7 @@ systemctl hibernate
 Note: Hibernation uses TPM2_Shutdown(SU_STATE) before system shutdown (power-off) but when the machine starts the firmware does a TPM2_Startup(SU_CLEAR) and the system goes through a normal boot cycle until it restores the previous screen that was active when the 'systemctl hibernate' was issued. Due to TPM2_Startup() using SU_CLEAR all PCRs are initially in their reset state and then get 'extended' by the firmware.
 
 
-## Suspend to RAM
+## Suspend to RAM (ACPI S3)
 
 ```
 > export TPM_INTERFACE_TYPE=dev

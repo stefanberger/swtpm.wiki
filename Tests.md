@@ -71,4 +71,4 @@ systemctl suspend
 
 Note: 
 * With SeaBIOS: Suspend To RAM behaves the same as Hibernation.
-* With EDK2: 
+* With EDK2: Suspend-to-RAM uses TPM2_Shutdown(SU_STATE) followed by TPM2_GetRandom() before the virtual machine pauses execution. QEMU then resets the hardware interface (TIS or CBR) when waking up as if the machine was reset. This causes a CMD_INIT to be sent to swtpm to also reset the core TPM 2.

@@ -52,8 +52,9 @@ systemctl hibernate
 > tsspcrread -ha 1
 ```
 Note: 
-* With SeaBIOS: Hibernation uses TPM2_Shutdown(SU_STATE) before system shutdown (power-off) but when the machine starts the firmware does a TPM2_Startup(SU_CLEAR) and the system goes through a normal boot cycle until it restores the previous screen that was active when the 'systemctl hibernate' was issued. Due to TPM2_Startup() using SU_CLEAR all PCRs are initially in their reset state and then get 'extended' by the firmware.
+* With SeaBIOS: Hibernation uses TPM2_Shutdown(SU_STATE) before system shutdown (power-off). When the machine starts the firmware does a TPM2_Startup(SU_CLEAR) and the system goes through a normal boot cycle until it restores the previous screen that was active when the 'systemctl hibernate' was issued. Due to TPM2_Startup() using SU_CLEAR all PCRs are initially in their reset state and then get 'extended' by the firmware.
 
+* With EDK2: Hibernation uses TPM2_Shutdown(SU_STATE) followed by TPM2_GetRandom() before system shutdown (power-off). When the machine starts the firmware does a TPM2_Startup(SU_CLEAR) and the system goes through a normal boot cycle. It does NOT restore the previous screen that was active when the 'systemctl hibernate' was issued.
 
 ## Suspend to RAM (ACPI S3)
 
@@ -68,4 +69,6 @@ systemctl suspend
 > tsspcrread -ha 1
 ```
 
-Note: Suspend To RAM behaves the same as Hibernation.
+Note: 
+* With SeaBIOS: Suspend To RAM behaves the same as Hibernation.
+* With EDK2: 

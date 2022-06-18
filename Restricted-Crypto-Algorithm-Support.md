@@ -39,3 +39,4 @@ FIPS mode was enabled using command `fips-mode-setup --enable`
 
 Notes:
 1. Mandatory algorithms ([per PC Client spec](https://trustedcomputinggroup.org/wp-content/uploads/PC-Client-Specific-Platform-TPM-Profile-for-TPM-2p0-v1p05p_r14_pub.pdf)) that are not available during runtime are a potential problem for applications relying on them. RSA-PSS is one of them.
+2. Test suites show errors if sha1 or rsapss are missing. Also RSA-1024 may in some cases be required.

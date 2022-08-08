@@ -42,7 +42,7 @@ New TPM device: /dev/tpm2 (major/minor = 253/2)
 
 Do some operations with the TSS stack in another terminal. Use the device as shown in the output above, in this case `/dev/tpm2`.
 ```
-export TPM_DEVICE=/dev/tpm2
+export TPM_DEVICE=/dev/tpm2 TPM_INTERFACE_TYPE=dev
 sudo chmod 666 /dev/tpm2
 tsspcrread -ha 10
 count 1 pcrUpdateCounter 21 

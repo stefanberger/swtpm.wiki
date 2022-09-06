@@ -138,7 +138,7 @@ RHEL 6 doesn't have a recent version of gnutls and therefore won't be able to bu
 
 # Compile and install on openSUSE (Tumbleweed)
 
-     sudo zypper install -y socat net-tools-deprecated libtasn1-devel gnutls-devel libseccomp-devel json-glib-devel
+     sudo zypper install -y socat net-tools-deprecated libtasn1-devel gnutls gnutls-devel libseccomp-devel json-glib-devel expect softhsm openssl-devel automake autoconf libtool gcc pkg-config make libtpms-devel
      # we have to created tss group and user
      sudo zypper install system-user-tss
      # tcsd requires that its files be user/group root/tss, so configure swtpm this way

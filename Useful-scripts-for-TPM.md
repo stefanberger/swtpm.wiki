@@ -46,7 +46,7 @@ exec 100>&-
   <currentMemory unit='KiB'>65536</currentMemory>
   <vcpu placement='static'>1</vcpu>
   <os>
-    <type arch='x86_64' machine='pc-q35-3.1'>hvm</type>
+    <type arch='x86_64' machine='pc-q35-5.0'>hvm</type>
     <boot dev='hd'/>
     <bootmenu enable='yes' timeout='3000'/>
   </os>

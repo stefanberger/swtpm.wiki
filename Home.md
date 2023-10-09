@@ -101,12 +101,12 @@ This requires that libtpms has also been compiled for 32bit.
 # Compile on OS X
 
     # Not familiar with this platform...; libtpms was installed into /User/adminuser/lib
-    brew install socat gawk gnutls [...]
+    brew install socat gawk gnutls automake libtpms json-glib [...]
     brew tap discoteq/discoteq
     brew install flock
     LDFLAGS="-L/usr/local/opt/openssl/lib -L/Users/adminuser/lib" CFLAGS="-I/usr/local/opt/openssl/include -I/Users/adminuser/include -O2" CC=gcc PKG_CONFIG_PATH=/Users/adminuser/lib/pkgconfig/ ./autogen.sh --prefix=/Users/adminuser/ --with-openssl --with-tss-user=adminuser --with-tss-group=adminuser
     make -j4
-    make -j4 check
+    LC_ALL=C make -j4 check
 
 # Compile on Ubuntu (21.04)
     sudo apt-get install dh-autoreconf libssl-dev \

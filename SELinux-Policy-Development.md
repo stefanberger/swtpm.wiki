@@ -18,7 +18,7 @@ For the SELinux policy development the following command lines have been useful:
 > sudo semodule --remove swtpm_svirt swtpm
 
 # Load the new swtpm SELinux policy packages
-> sudo semodule --install src/selinux/swtpm.pp.bz2 src/selinux/swtpm_svirt.pp.bz2
+> sudo semodule --install src/selinux/swtpm.pp.bz2 src/selinux/swtpm_svirt.pp.bz2 src/selinux/swtpm_libvirt.pp.bz2
 
 # At the end go back to enabling the don't audit rules
 > sudo semodule --build

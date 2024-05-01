@@ -15,7 +15,7 @@ For the SELinux policy development the following command lines have been useful:
 > make -j4
 
 # Remove the old swtpm SELinux policy packages
-> sudo semodule --remove swtpm_svirt swtpm
+> sudo semodule --remove swtpm_libvirt swtpm_svirt swtpm
 
 # Load the new swtpm SELinux policy packages
 > sudo semodule --install src/selinux/swtpm.pp.bz2 src/selinux/swtpm_svirt.pp.bz2 src/selinux/swtpm_libvirt.pp.bz2

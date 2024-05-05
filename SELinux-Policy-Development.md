@@ -40,12 +40,16 @@ systemctl restart auditd
 virsh start PLAIN-TPM-VM
 virsh save PLAIN-TPM-VM myvm.bin
 virsh restore myvm.bin
-virsh destroy PLAIN-TPM-VM
+virsh destroy PLAIN-TPM-VM --remove-logs
 virsh undefine PLAIN-TPM-VM
 
 audit2allow -i /var/log/audit/audit.log -l -M mypolicy
 cat mypolicy.te
 ```
+
+Notes: 
+* Remove contents of `/var/lib/swtpm-localca` for rules that may only be needed once.
+* Some user may have access /run/user/*/libvirt/qemu/run/swtpm and require rules related to user_tmp_t
 
 Use the following domain XML:
 

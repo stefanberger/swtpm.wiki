@@ -1,5 +1,7 @@
 This page has Dockerfiles for building swtpm in a Docker container. Please adapt them for your needs.
 
+Opened https://github.com/stefanberger/swtpm/pull/875 to include `Dockerfile` and `docker-compose.yml`
+
 ### Ubuntu 18.04 (from Rui Lopes <rgl@ruilopes.com>):
 ```
 # cp -r ../libtpms/build .

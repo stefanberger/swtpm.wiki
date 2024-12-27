@@ -51,6 +51,23 @@ Notes:
 * Remove contents of `/var/lib/swtpm-localca` for rules that may only be needed once.
 * Some user may have access /run/user/*/libvirt/qemu/run/swtpm and require rules related to user_tmp_t
 
+Use the following TPM secret for encrypted state:
+
+```
+<secret ephemeral='no' private='yes'>
+  <uuid>715ff528-5784-4506-918d-f2f30bc48d93</uuid>
+  <description>My vTPM secret</description>
+  <usage type='vtpm'>
+    <name>My vTPM secret</name>
+  </usage>
+</secret>
+```
+
+Set its value:
+```
+virsh secret-set-value 715ff528-5784-4506-918d-f2f30bc48d93 123456
+```
+
 Use the following domain XML:
 
 ```
@@ -88,7 +105,9 @@ Use the following domain XML:
     <input type='mouse' bus='ps2'/>
     <input type='keyboard' bus='ps2'/>
     <tpm model='tpm-crb'>
-      <backend type='emulator' version='2.0'/>
+      <backend type='emulator' version='2.0'>
+         <encryption secret='715ff528-5784-4506-918d-f2f30bc48d93'/>
+      </backend>
     </tpm>
     <graphics type='vnc' port='-1' autoport='yes'>
       <listen type='address'/>

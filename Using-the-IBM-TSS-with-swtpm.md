@@ -34,9 +34,9 @@ Your distro should have the tpm_vtpm_proxy module packaged.
 
 Start swtpm in one terminal:
 ```
-> mkdir /tmp/myvtpm
-> sudo modprobe tpm_vtpm_proxy
-> sudo swtpm chardev --vtpm-proxy --tpmstate dir=/tmp/myvtpm --tpm2 --ctrl type=tcp,port=2322
+mkdir /tmp/myvtpm
+sudo modprobe tpm_vtpm_proxy
+sudo swtpm chardev --vtpm-proxy --tpmstate dir=/tmp/myvtpm --tpm2 --ctrl type=tcp,port=2322
 New TPM device: /dev/tpm2 (major/minor = 253/2)
 ```
 
